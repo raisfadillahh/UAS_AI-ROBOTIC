@@ -440,11 +440,7 @@ Arduino Uno di `/dev/ttyUSB0`, 2 servo, laser KY-008. Log lengkap ada di
 
 ### 10.2 Video demonstrasi
 
-- [`assets/video/demo_gui_nyata.mp4`](assets/video/demo_gui_nyata.mp4) — rekaman
-  layar GUI nyata di Jetson Nano (2 kamera aktif, status Arduino terhubung).
-- [`assets/video/demo_pipeline_sintetis.mp4`](assets/video/demo_pipeline_sintetis.mp4)
-  — simulasi alur deteksi → disparity → depth → pan/tilt → servo pada data
-  sintetis (objek bergerak dan berganti warna).
+https://drive.google.com/drive/folders/1HZ__e5JK7HocJvUtM5cQDOoQbHYY06bI
 
 ### 10.3 Keterbatasan
 
@@ -465,10 +461,10 @@ Arduino Uno di `/dev/ttyUSB0`, 2 servo, laser KY-008. Log lengkap ada di
 
 | Nama / NIM | Tugas / peran dalam kelompok | Persentase peran (%) |
 |---|---|---:|
-| Nama Anggota 1 / NIM ................ | Ketua; koordinasi proyek, integrasi pipeline stereo & GUI, dokumentasi | 30 |
-| Nama Anggota 2 / NIM ................ | Perakitan mekanik kamera stereo & pan-tilt, wiring Arduino, upload firmware | 25 |
-| Nama Anggota 3 / NIM ................ | Implementasi deteksi warna & stereo matching, kalibrasi papan catur | 25 |
-| Nama Anggota 4 / NIM ................ | Pengujian kamera/Arduino/servo, pengambilan foto & video demonstrasi, laporan | 20 |
+| Rais Fadillah Hasani / NIM 2023071043 | Ketua; koordinasi proyek, integrasi pipeline stereo & GUI, dokumentasi | 30 |
+| Bintang Ahmad Damiri / NIM 2023071073 | Perakitan mekanik kamera stereo & pan-tilt, wiring Arduino, upload firmware | 25 |
+| Muhammad Daffa / NIM 2023071036 | Implementasi deteksi warna & stereo matching, kalibrasi papan catur | 25 |
+| Jehan Fadillah / NIM 2023071052 | Pengujian kamera/Arduino/servo, pengambilan foto & video demonstrasi, laporan | 20 |
 | **Total** | | **100** |
 
 ---
