@@ -1,0 +1,13 @@
+# Dependensi proyek UAS AI for Robotics - Jetson Nano (JetPack 4.6 / Ubuntu 18.04)
+#
+# Keterangan:
+# - Paket sistem (SUDAH tersedia di Jetson, JANGAN di-upgrade sembarangan):
+#     python3 (3.6.9), python3-opencv (3.2.0), python3-pyqt5 (5.10.1),
+#     numpy (1.13.3), python3-gi + gstreamer1.0 + nvidia-l4t-argus (nvarguscamerasrc)
+# - Yang perlu dipasang lewat pip (user-level):
+#     pip3 install --user pyserial
+#
+# Catatan: JANGAN `pip install opencv-python` di Jetson ini karena OpenCV
+# sistem sudah terpasang (3.2.0) dan upgrade library sistem tidak dianjurkan.
+
+pyserial>=3.5

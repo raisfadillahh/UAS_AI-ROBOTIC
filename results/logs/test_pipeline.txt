@@ -1,0 +1,14 @@
+=== Uji lokalisasi murni ===
+Uji lokalisasi murni: OK (XYZ, pan/tilt, batas servo, tracker)
+=== Uji pipeline stereo SINTETIS (file kalibrasi sementara) ===
+Pasangan papan catur sintetis valid: 18 (min 15)
+Kalibrasi sintetis: RMS kiri 1.78 / kanan 1.78 / stereo 3.23 px, baseline 470.6 mm (BUKAN kalibrasi nyata)
+StereoProcessor memuat kalibrasi: Terkalibrasi (18 gambar, RMS stereo 3.230 px)
+Target terdeteksi: Merah, disparity pencocokan = 56.0 px
+StereoSGBM 51.3 ms; disparity ROI = None px
+SGBM ROI kosong, memakai fallback deteksi = 56.0 px
+Depth: {'valid': True, 'z_cm': 191.43299606823135, 'alasan': ''}
+Koordinat 3D: X=1740.07 Y=-27.78 Z=191.43 cm
+Referensi: pan=83.72 deg, tilt=8.26 deg
+Sudut servo (dalam batas): pan=150, tilt=98
+HASIL: OK (pipeline stereo+lokalisasi berjalan; kalibrasi nyata tetap diperlukan di calibration/)

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.swp
+.DS_Store
+calibration/stereo_calibration.json
+calibration/images/left/*
+calibration/images/right/*
+!calibration/images/left/.gitkeep
+!calibration/images/right/.gitkeep
+*.log

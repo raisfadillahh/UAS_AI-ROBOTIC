@@ -1,0 +1,6 @@
+Deteksi sintetis: ['Hijau', 'Kuning', 'Merah']
+  Kuning bbox=(360, 80, 81, 101) center=(400.5, 130.5) fill=0.98
+  Merah  bbox=(40, 90, 81, 81) center=(80.5, 130.5) fill=0.98
+  Hijau  bbox=(201, 91, 79, 79) center=(240.5, 130.5) fill=0.79
+Pencocokan stereo: disparity = 24.0 px (OK)
+HASIL: OK

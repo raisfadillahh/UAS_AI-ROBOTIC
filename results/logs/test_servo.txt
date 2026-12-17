@@ -1,0 +1,11 @@
+Status: pan=90.0 tilt=90.0 estop=False
+  tengah          target=(90,90) status=(90.0,90.0)
+  pan kanan +20   target=(110,90) status=(110.0,90.0)
+  tengah          target=(90,90) status=(90.0,90.0)
+  pan kiri -20    target=(70,90) status=(70.0,90.0)
+  tengah          target=(90,90) status=(90.0,90.0)
+  tilt atas +15   target=(90,105) status=(90.0,105.0)
+  tengah          target=(90,90) status=(90.0,90.0)
+  tilt bawah -15  target=(90,75) status=(90.0,75.0)
+  tengah          target=(90,90) status=(90.0,90.0)
+HASIL: OK - sapuan servo selesai, kembali ke tengah

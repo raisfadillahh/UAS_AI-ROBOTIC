@@ -1,0 +1,2 @@
+Belum ada file kalibrasi: /home/roypetani/uas_ai_robotics/calibration/stereo_calibration.json
+Gunakan tombol KALIBRASI di GUI untuk mengambil gambar & menghitung.

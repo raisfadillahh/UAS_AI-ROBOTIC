@@ -1,0 +1,6 @@
+Koneksi & status: OK - /dev/pts/1
+Validasi NaN/string: OK (ditolak)
+Clamp sudut servo: OK (pan=150.0 tilt=45.0)
+Emergency stop: OK (gerakan terkunci)
+Reset E-STOP: OK (gerakan kembali diizinkan)
+HASIL: OK (logika ArduinoController tervalidasi di simulator)

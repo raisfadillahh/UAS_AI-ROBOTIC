@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <style>
+      .box { fill:#f8fafc; stroke:#64748b; stroke-width:2; rx:10; }
+      .blue { fill:#eff6ff; stroke:#2563eb; }
+      .green { fill:#f0fdf4; stroke:#16a34a; }
+      .orange { fill:#fff7ed; stroke:#ea580c; }
+      .red { fill:#fef2f2; stroke:#dc2626; }
+      .h { font-size:15px; font-weight:bold; fill:#0f172a; }
+      .t { font-size:12px; fill:#334155; }
+      .mono { font-family:DejaVu Sans Mono, monospace; font-size:11px; fill:#334155; }
+      .sig { stroke:#ea580c; stroke-width:3; fill:none; }
+      .pwr { stroke:#dc2626; stroke-width:3; fill:none; }
+      .gnd { stroke:#1e293b; stroke-width:3; fill:none; }
+      .usb { stroke:#7c3aed; stroke-width:3; fill:none; }
+      .csi { stroke:#2563eb; stroke-width:3; fill:none; }
+      .lbl { font-size:11px; font-weight:bold; fill:#475569; }
+      .warn { font-size:12px; fill:#991b1b; }
+    </style>
+  </defs>
+
+  <rect width="1240" height="760" fill="#ffffff"/>
+  <text x="40" y="42" font-size="22" font-weight="bold" fill="#0f172a">Diagram Rangkaian / Wiring Sistem</text>
+  <text x="40" y="64" class="t">Jetson Nano B01 &#8226; Arduino Uno &#8226; 2x Servo (PAN/TILT) &#8226; Laser KY-008 &#8226; 2x Kamera CSI IMX219</text>
+
+  <!-- Jetson -->
+  <rect x="40" y="100" width="260" height="210" class="box blue"/>
+  <text x="58" y="128" class="h">Jetson Nano B01</text>
+  <text x="58" y="150" class="mono">USB 3.0 / micro-USB -&gt; Arduino</text>
+  <text x="58" y="168" class="mono">CSI 0 -&gt; kamera kiri (IMX219)</text>
+  <text x="58" y="186" class="mono">CSI 1 -&gt; kamera kanan (IMX219)</text>
+  <text x="58" y="204" class="mono">5V 4A (jack barrel) + GND</text>
+  <text x="58" y="228" class="t">Menjalankan Python 3.6 + OpenCV 3.2</text>
+  <text x="58" y="246" class="t">+ PyQt5 + pyserial</text>
+  <text x="58" y="272" class="t">Jalankan: python3 main.py</text>
+  <text x="58" y="290" class="mono">/dev/ttyUSB0 @ 115200 baud</text>
+
+  <!-- Cameras -->
+  <rect x="40" y="350" width="170" height="62" class="box blue"/>
+  <text x="54" y="376" class="h">Kamera Kiri</text>
+  <text x="54" y="396" class="mono">CSI 0 (sensor-id 0)</text>
+  <rect x="40" y="430" width="170" height="62" class="box blue"/>
+  <text x="54" y="456" class="h">Kamera Kanan</text>
+  <text x="54" y="476" class="mono">CSI 1 (sensor-id 1)</text>
+  <path d="M 125 350 L 125 330 L 90 330 L 90 314" class="csi"/>
+  <path d="M 125 430 L 125 410 L 110 410 L 110 410 C 110 330 150 330 150 314" class="csi"/>
+
+  <!-- Arduino -->
+  <rect x="470" y="150" width="260" height="330" class="box"/>
+  <text x="490" y="180" class="h">Arduino Uno</text>
+  <text x="490" y="200" class="mono">USB (5V logika) ke Jetson</text>
+  <rect x="490" y="220" width="220" height="34" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" rx="5"/>
+  <text x="502" y="242" class="mono">D10  &#8212; Sinyal Servo PAN</text>
+  <rect x="490" y="262" width="220" height="34" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" rx="5"/>
+  <text x="502" y="284" class="mono">D11  &#8212; Sinyal Servo TILT</text>
+  <rect x="490" y="304" width="220" height="34" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" rx="5"/>
+  <text x="502" y="326" class="mono">D9   &#8212; Sinyal Laser KY-008</text>
+  <rect x="490" y="346" width="220" height="34" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.5" rx="5"/>
+  <text x="502" y="368" class="mono">GND  &#8212; GND bersama (common)</text>
+  <text x="490" y="404" class="mono">GND Arduino = GND servo = GND laser</text>
+  <text x="490" y="422" class="mono">= GND catu 5V eksternal</text>
+  <text x="490" y="452" class="t">Sketch: arduino/robot_controller.ino</text>
+  <text x="490" y="468" class="mono">JSON serial 115200 baud</text>
+
+  <!-- USB link -->
+  <path d="M 300 170 C 370 170 390 170 466 170" class="usb"/>
+  <text x="360" y="158" class="lbl">USB (data + 5V logika)</text>
+
+  <!-- External 5V PSU -->
+  <rect x="470" y="550" width="260" height="120" class="box red"/>
+  <text x="490" y="578" class="h">Catu 5V Eksternal (servo)</text>
+  <text x="490" y="600" class="mono">+5V  &#8212;&#8212; VCC Servo PAN &amp; TILT</text>
+  <text x="490" y="620" class="mono">GND  &#8212;&#8212; GND Arduino + GND servo</text>
+  <text x="490" y="646" class="warn">JANGAN memberi daya servo dari pin 5V Arduino!</text>
+  <text x="490" y="662" class="t">Arus servo dapat merusak regulator / board.</text>
+
+  <!-- Servo PAN -->
+  <rect x="860" y="110" width="230" height="110" class="box green"/>
+  <text x="878" y="138" class="h">Servo PAN (bawah)</text>
+  <text x="878" y="160" class="mono">Sinyal (kuning/oranye) -&gt; D10</text>
+  <text x="878" y="178" class="mono">VCC (merah) -&gt; +5V eksternal</text>
+  <text x="878" y="196" class="mono">GND (coklat/hitam) -&gt; GND bersama</text>
+
+  <!-- Servo TILT -->
+  <rect x="860" y="250" width="230" height="110" class="box green"/>
+  <text x="878" y="278" class="h">Servo TILT (atas)</text>
+  <text x="878" y="300" class="mono">Sinyal (kuning/oranye) -&gt; D11</text>
+  <text x="878" y="318" class="mono">VCC (merah) -&gt; +5V eksternal</text>
+  <text x="878" y="336" class="mono">GND (coklat/hitam) -&gt; GND bersama</text>
+
+  <!-- Laser -->
+  <rect x="860" y="390" width="230" height="110" class="box green"/>
+  <text x="878" y="418" class="h">Laser KY-008 (3 pin)</text>
+  <text x="878" y="440" class="mono">Pin S (sinyal/supply) -&gt; D9</text>
+  <text x="878" y="458" class="mono">Pin tengah (VCC) -&gt; TIDAK dipakai</text>
+  <text x="878" y="476" class="mono">Pin - (GND) -&gt; GND bersama</text>
+  <text x="878" y="498" class="warn">Laser hanya menyala saat target terdeteksi.</text>
+
+  <!-- signals -->
+  <path d="M 712 238 C 780 238 790 165 856 165" class="sig"/>
+  <text x="752" y="150" class="lbl">D10</text>
+  <path d="M 712 280 C 780 280 790 305 856 305" class="sig"/>
+  <text x="752" y="282" class="lbl">D11</text>
+  <path d="M 712 322 C 780 322 790 445 856 445" class="sig"/>
+  <text x="752" y="392" class="lbl">D9</text>
+
+  <!-- GND net -->
+  <path d="M 730 365 C 800 520 820 540 860 520" class="gnd"/>
+  <path d="M 712 580 L 800 580 L 800 520 L 860 520" class="gnd"/>
+  <path d="M 800 520 L 800 505 L 860 505" class="gnd"/>
+  <text x="810" y="540" class="lbl">GND bersama</text>
+
+  <!-- PWR rail -->
+  <path d="M 730 570 L 820 570 L 820 135 L 856 135" class="pwr"/>
+  <path d="M 820 270 L 856 270" class="pwr"/>
+  <text x="790" y="620" class="lbl">+5V eksternal -&gt; VCC servo</text>
+
+  <!-- Notes -->
+  <rect x="40" y="540" width="380" height="180" class="box" fill="#f8fafc"/>
+  <text x="58" y="568" class="h">Catatan Wiring</text>
+  <text x="58" y="592" class="t">1. Semua GND (Jetson, Arduino, servo, laser, catu 5V) wajib disatukan.</text>
+  <text x="58" y="614" class="t">2. VCC servo tidak boleh diambil dari pin 5V Arduino.</text>
+  <text x="58" y="636" class="t">3. Laser KY-008: hubungkan pin S ke D9 dan pin GND ke GND.</text>
+  <text x="58" y="652" class="t">   Pin VCC tengah dibiarkan tidak tersambung (sesuai modul).</text>
+  <text x="58" y="674" class="t">4. Kamera CSI: sensor-id 0 = kiri, sensor-id 1 = kanan.</text>
+  <text x="58" y="690" class="t">   (dapat ditukar di config.py bila posisi fisik terbalik)</text>
+  <text x="58" y="710" class="t">5. Rentang aman servo: PAN 30&#176;&#8211;150&#176;, TILT 45&#176;&#8211;135&#176;.</text>
+
+  <!-- Wiring image placeholder? no -->
+  <text x="860" y="600" class="t">Sumber pin: config.py &amp; arduino/robot_controller.ino</text>
+  <text x="860" y="620" class="mono">PAN = D10, TILT = D11, LASER = D9</text>
+</svg>

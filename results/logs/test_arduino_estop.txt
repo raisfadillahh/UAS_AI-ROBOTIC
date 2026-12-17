@@ -1,0 +1,6 @@
+Koneksi Arduino: OK - /dev/ttyUSB0 @ 115200 baud
+Status awal: pan=90.0 tilt=90.0 estop=False watchdog=False
+Ping: OK (pong diterima)
+E-STOP: OK (perintah gerak ditolak)
+Reset E-STOP: OK
+HASIL: OK

@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="800" viewBox="0 0 1240 800" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/>
+    </marker>
+    <style>
+      .box { fill:#f8fafc; stroke:#94a3b8; stroke-width:2; rx:10; }
+      .blue { fill:#eff6ff; stroke:#3b82f6; }
+      .green { fill:#f0fdf4; stroke:#22c55e; }
+      .orange { fill:#fff7ed; stroke:#f97316; }
+      .purple { fill:#faf5ff; stroke:#a855f7; }
+      .red { fill:#fef2f2; stroke:#ef4444; }
+      .title { font-size:22px; font-weight:bold; fill:#0f172a; }
+      .h { font-size:15px; font-weight:bold; fill:#0f172a; }
+      .t { font-size:12px; fill:#334155; }
+      .mono { font-family:DejaVu Sans Mono, monospace; font-size:11px; fill:#334155; }
+      .line { stroke:#334155; stroke-width:2; fill:none; marker-end:url(#arrow); }
+      .lblue { stroke:#1d4ed8; stroke-width:2; fill:none; marker-end:url(#arrowBlue); }
+      .note { font-size:11px; fill:#7c2d12; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1240" height="800" fill="#ffffff"/>
+  <text x="40" y="40" class="title">Arsitektur Sistem UAS AI for Robotics (Stereo Vision + Pan/Tilt Laser)</text>
+  <text x="40" y="62" class="t">Jetson Nano B01 (JetPack 4.6.2) &#8226; 2x Kamera CSI IMX219 &#8226; Arduino Uno &#8226; 2x Servo &#8226; Laser KY-008</text>
+
+  <!-- Cameras -->
+  <rect x="40" y="90" width="220" height="64" class="box blue"/>
+  <text x="58" y="116" class="h">Kamera CSI 0 (Kiri)</text>
+  <text x="58" y="136" class="mono">IMX219 &#8226; 1920x1080@30</text>
+
+  <rect x="40" y="166" width="220" height="64" class="box blue"/>
+  <text x="58" y="192" class="h">Kamera CSI 1 (Kanan)</text>
+  <text x="58" y="212" class="mono">IMX219 &#8226; 1920x1080@30</text>
+
+  <!-- GStreamer -->
+  <rect x="310" y="110" width="300" height="100" class="box"/>
+  <text x="328" y="136" class="h">GStreamer / Argus (per kamera)</text>
+  <text x="328" y="158" class="mono">nvarguscamerasrc sensor-id=0/1</text>
+  <text x="328" y="174" class="mono">nvvidconv (scale HW) -&gt; 480x270</text>
+  <text x="328" y="190" class="mono">videoconvert BGR -&gt; appsink</text>
+
+  <path d="M 262 122 C 285 122 285 150 308 150" class="line"/>
+  <path d="M 262 198 C 285 198 285 170 308 170" class="line"/>
+
+  <!-- CameraThread -->
+  <rect x="660" y="110" width="250" height="100" class="box"/>
+  <text x="678" y="136" class="h">camera.CameraThread</text>
+  <text x="678" y="158" class="mono">callback new-sample (cepat)</text>
+  <text x="678" y="174" class="mono">simpan frame + seq + timestamp</text>
+  <text x="678" y="190" class="mono">ukur FPS, get_latest()</text>
+  <path d="M 612 160 L 656 160" class="line"/>
+
+  <!-- ProcessWorker container -->
+  <rect x="40" y="270" width="1160" height="250" class="box purple"/>
+  <text x="58" y="296" class="h">gui.worker.ProcessWorker (thread latar, target 8 Hz)</text>
+
+  <rect x="62" y="314" width="180" height="86" class="box"/>
+  <text x="78" y="338" class="h">Deteksi HSV</text>
+  <text x="78" y="358" class="mono">Merah / Kuning / Hijau</text>
+  <text x="78" y="374" class="mono">morfologi + kontur + NMS</text>
+  <text x="78" y="390" class="mono">skor = area x (0.5+fill)</text>
+
+  <rect x="282" y="314" width="190" height="86" class="box"/>
+  <text x="298" y="338" class="h">Pencocokan Stereo</text>
+  <text x="298" y="358" class="mono">target kiri &#8596; kanan</text>
+  <text x="298" y="374" class="mono">sama label, |dy| &lt;= 45 px</text>
+  <text x="298" y="390" class="mono">fallback disparity dx</text>
+
+  <rect x="512" y="314" width="220" height="86" class="box"/>
+  <text x="528" y="338" class="h">StereoProcessor</text>
+  <text x="528" y="358" class="mono">rectify (map1/map2)</text>
+  <text x="528" y="374" class="mono">StereoSGBM 3WAY (64 disp)</text>
+  <text x="528" y="390" class="mono">median disparity ROI target</text>
+
+  <rect x="772" y="314" width="190" height="86" class="box"/>
+  <text x="788" y="338" class="h">Localizer</text>
+  <text x="788" y="358" class="mono">Z = fx*B / disparity</text>
+  <text x="788" y="374" class="mono">X = (u-cx)Z/fx</text>
+  <text x="788" y="390" class="mono">Y = (v-cy)Z/fy</text>
+
+  <rect x="1002" y="314" width="176" height="86" class="box green"/>
+  <text x="1018" y="338" class="h">ServoTracker</text>
+  <text x="1018" y="358" class="mono">pan=atan2(X,Z)</text>
+  <text x="1018" y="374" class="mono">tilt=atan2(-Y,Z)</text>
+  <text x="1018" y="390" class="mono">EMA + deadband + clamp</text>
+
+  <path d="M 244 357 L 278 357" class="line"/>
+  <path d="M 474 357 L 508 357" class="line"/>
+  <path d="M 734 357 L 768 357" class="line"/>
+  <path d="M 964 357 L 998 357" class="line"/>
+
+  <text x="62" y="430" class="note">Fallback 2D: bila kalibrasi belum tersedia / depth tidak valid, sudut dihitung dari posisi piksel target (hfov 62&#176;) sehingga servo tetap mengikuti target.</text>
+  <text x="62" y="450" class="note">Semua hasil dipublikasikan ke GUI lewat get_result(); kamera tidak pernah memblokir tampilan.</text>
+  <text x="62" y="478" class="mono">Frame upload: kiri (dengan bbox + overlay) | kanan | disparity map JET | target, XYZ, Z, disparity, pan/tilt ref, status</text>
+
+  <!-- Calibration -->
+  <rect x="40" y="560" width="330" height="84" class="box orange"/>
+  <text x="58" y="584" class="h">Kalibrasi Stereo (papan catur 9x6)</text>
+  <text x="58" y="604" class="mono">calibration/stereo_calibration.json</text>
+  <text x="58" y="620" class="mono">K1,D1,K2,D2,R,T,R1,R2,P1,P2,Q</text>
+  <text x="58" y="636" class="mono">baseline_mm, fx, fy, cx, cy</text>
+  <path d="M 205 560 L 205 524" class="line"/>
+
+  <!-- GUI -->
+  <rect x="430" y="560" width="300" height="84" class="box blue"/>
+  <text x="448" y="584" class="h">GUI PyQt5 (main_window.py)</text>
+  <text x="448" y="604" class="mono">MULAI | STOP | KALIBRASI | E-STOP</text>
+  <text x="448" y="620" class="mono">live kamera, disparity, panel info</text>
+  <text x="448" y="636" class="mono">offset koreksi laser (pan/tilt)</text>
+  <path d="M 580 524 L 580 556" class="line"/>
+
+  <!-- ArduinoController -->
+  <rect x="790" y="560" width="250" height="84" class="box"/>
+  <text x="808" y="584" class="h">control.ArduinoController</text>
+  <text x="808" y="604" class="mono">thread I/O serial, antrean perintah</text>
+  <text x="808" y="620" class="mono">validasi + clamp + reconnect</text>
+  <text x="808" y="636" class="mono">E-STOP latching, watchdog</text>
+  <path d="M 1090 402 C 1090 500 915 500 915 556" class="line"/>
+
+  <!-- Arduino board -->
+  <rect x="790" y="674" width="250" height="84" class="box red"/>
+  <text x="808" y="698" class="h">Arduino Uno (robot_controller.ino)</text>
+  <text x="808" y="718" class="mono">JSON per baris @115200 baud</text>
+  <text x="808" y="734" class="mono">validasi sudut, step 1&#176;/20ms</text>
+  <text x="808" y="750" class="mono">watchdog 1500 ms, E-STOP</text>
+  <path d="M 915 644 L 915 670" class="line"/>
+
+  <!-- Outputs -->
+  <rect x="1090" y="560" width="110" height="44" class="box green"/>
+  <text x="1104" y="580" class="h">Servo PAN</text>
+  <text x="1104" y="596" class="mono">D10</text>
+  <rect x="1090" y="614" width="110" height="44" class="box green"/>
+  <text x="1104" y="634" class="h">Servo TILT</text>
+  <text x="1104" y="650" class="mono">D11</text>
+  <rect x="1090" y="668" width="110" height="44" class="box green"/>
+  <text x="1104" y="688" class="h">Laser</text>
+  <text x="1104" y="704" class="mono">D9 (KY-008)</text>
+  <path d="M 1040 700 L 1086 700" class="line"/>
+  <path d="M 1040 600 C 1060 600 1060 582 1086 582" class="line"/>
+  <path d="M 1040 640 C 1060 640 1060 636 1086 636" class="line"/>
+
+  <text x="40" y="786" class="t">Alur data: frame stereo -&gt; deteksi -&gt; disparity/depth -&gt; koordinat 3D -&gt; sudut referensi -&gt; perintah servo -&gt; Arduino -&gt; laser mengarah ke target.</text>
+</svg>
